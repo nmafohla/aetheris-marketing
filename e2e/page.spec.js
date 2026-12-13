@@ -1,10 +1,12 @@
 const { test, expect } = require('@playwright/test');
 
 const anchors = [
-  ['#features', 'Everything a school needs'],
-  ['#pricing', 'Simple pricing'],
-  ['#contact', 'Get started'],
+  ['#product', 'One term, seen from three desks.'],
+  ['#roadmap', 'What’s ready, and what’s next.'],
+  ['#pricing', 'Pilot pricing, on request.'],
+  ['#contact', 'Talk to us about your school.'],
 ];
+const heroShot = '.hero-stage img[src="/img/head.webp"]';
 
 async function openMenuIfNeeded(page) {
   const toggle = page.locator('.nav-toggle');
@@ -35,7 +37,7 @@ test('the mobile menu opens, closes on Escape, and returns focus', async ({ page
   await expect(toggle).toBeFocused();
 });
 
-test('feature, pricing, and contact headings clear the sticky nav', async ({ page }) => {
+test('product, roadmap, pricing, and contact headings clear the sticky nav', async ({ page }) => {
   for (const width of [1280, 375]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
@@ -125,7 +127,7 @@ test('the 404 page, favicon, robots, and sitemap are present', async ({ page }) 
 test('a phone-width page does not scroll sideways', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
-  await page.locator('img[src="dashboard.jpg"]').evaluate((img) => img.decode());
+  await page.locator(heroShot).evaluate((img) => img.decode());
   const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(extra).toBeLessThanOrEqual(1);
 });
@@ -135,8 +137,68 @@ test('the footer uses the legal company name and no other variant', async ({ pag
   await expect(page.locator('footer')).toContainText('Hakili Tech (Pvt) Ltd');
   const text = await page.locator('body').innerText();
   expect(text).not.toMatch(/Hakili Zim|Achille|Aetheris by Hakili/i);
-  const dash = page.locator('img[src="dashboard.jpg"]');
-  await expect(dash).toHaveAttribute('loading', 'lazy');
-  await expect(dash).toHaveAttribute('width', '1440');
-  await expect(dash).toHaveAttribute('height', '900');
+});
+
+test('the hero screenshot loads first and reserves its space', async ({ page }) => {
+  await page.goto('/');
+  const hero = page.locator(heroShot);
+  await expect(hero).toHaveAttribute('fetchpriority', 'high');
+  await expect(hero).not.toHaveAttribute('loading', 'lazy');
+  await expect(hero).toHaveAttribute('width', '2400');
+  await expect(hero).toHaveAttribute('height', '1500');
+});
+
+test('every image on the page loads', async ({ page }) => {
+  await page.goto('/');
+  const images = page.locator('img');
+  const count = await images.count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i++) {
+    const src = await images.nth(i).getAttribute('src');
+    const response = await page.request.get(src);
+    expect(response.status(), src).toBe(200);
+  }
+});
+
+test('the role switcher shows one panel at a time and follows the keyboard', async ({ page }) => {
+  await page.goto('/');
+  const tab = (name) => page.getByRole('tab', { name });
+  await expect(tab('Head')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#panel-head')).toBeVisible();
+  await expect(page.locator('#panel-bursar')).toBeHidden();
+
+  await tab('Bursar').click();
+  await expect(tab('Bursar')).toHaveAttribute('aria-selected', 'true');
+  await expect(tab('Head')).toHaveAttribute('aria-selected', 'false');
+  await expect(page.locator('#panel-bursar')).toBeVisible();
+  await expect(page.locator('#panel-head')).toBeHidden();
+
+  await page.keyboard.press('ArrowRight');
+  await expect(tab('Parent')).toBeFocused();
+  await expect(page.locator('#panel-parent')).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(tab('Head')).toBeFocused();
+  await expect(page.locator('#panel-head')).toBeVisible();
+  await page.keyboard.press('End');
+  await expect(tab('Parent')).toHaveAttribute('aria-selected', 'true');
+  await expect(tab('Head')).toHaveAttribute('tabindex', '-1');
+});
+
+test('pricing is on request and the page has no dead WhatsApp link', async ({ page }) => {
+  await page.goto('/');
+  const pricing = page.locator('#pricing');
+  await expect(pricing).toContainText('on request');
+  expect(await pricing.innerText()).not.toMatch(/\$\s?\d/);
+  await expect(page.locator('a[href*="wa.me"]')).toHaveCount(0);
+});
+
+test('with reduced motion, content still appears and does not slide', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  expect(await page.locator('.hero h1').evaluate((el) => getComputedStyle(el).animationName)).toBe('fade');
+  await page.locator('#contact').scrollIntoViewIfNeeded();
+  const form = page.locator('#contact-form');
+  await expect(form).toHaveClass(/is-in/);
+  await expect(form).toHaveCSS('opacity', '1');
+  await expect(form).toHaveCSS('transform', 'none');
 });

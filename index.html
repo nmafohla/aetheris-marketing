@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Aetheris School OS — Hakili Tech (Pvt) Ltd</title>
-  <meta name="description" content="Aetheris School OS is a demonstration by Hakili Tech (Pvt) Ltd. Fees, parent portal, USD and ZiG. Not for live fee collection yet.">
+  <meta name="description" content="Aetheris School OS is a demonstration by Hakili Tech (Pvt) Ltd. Admissions, USD and ZiG fees, and a parent portal for Zimbabwean schools. Not for live fee collection yet.">
   <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#f6f3ec">
   <meta property="og:title" content="Aetheris School OS">
   <meta property="og:description" content="School management demonstration by Hakili Tech (Pvt) Ltd. Not for live fee collection yet.">
   <meta property="og:type" content="website">
@@ -14,150 +15,175 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/sections.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <nav aria-label="Primary">
-    <a class="logo" href="#main">Aetheris <span>School OS</span></a>
-    <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">Menu</button>
-    <div class="nav-links" id="nav-links">
-      <a href="#features">Features</a>
-      <a href="#pricing">Pricing</a>
-      <a href="https://school.hakili.online" target="_blank" rel="noopener">Demo</a>
-      <a href="#contact" class="btn btn-primary">Get Started</a>
-    </div>
-  </nav>
+  <header class="site-header">
+    <nav aria-label="Primary">
+      <a class="logo" href="#main">Aetheris <span>School OS</span></a>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#product">Product</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://school.hakili.online" target="_blank" rel="noopener">Demo</a>
+        <a href="#contact" class="btn btn-primary btn-small">Talk to us</a>
+      </div>
+    </nav>
+  </header>
 
   <main id="main" tabindex="-1">
-    <header class="hero">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">Demonstration · Zimbabwe</p>
-        <h1>The register, the fees, and the parent’s phone.</h1>
-        <p>Aetheris School OS keeps admissions, USD and ZiG balances, and the parent portal in one place. It is a demonstration by Hakili Tech (Pvt) Ltd. Not for live fee collection yet.</p>
+        <p class="eyebrow">School management for Zimbabwe · Demonstration</p>
+        <h1 id="hero-title">Every learner, every fee, one register.</h1>
+        <p class="lede">Aetheris School OS keeps admissions, USD and ZiG fee balances, and a parent portal in one system for the whole school. It is a demonstration with sample data and does not collect live fees yet.</p>
         <div class="hero-cta">
-          <a href="https://school.hakili.online" class="btn btn-primary" target="_blank" rel="noopener">Open the live demo</a>
-          <a href="#pricing" class="btn btn-secondary">See term pricing</a>
+          <a href="https://school.hakili.online" class="btn btn-primary" target="_blank" rel="noopener">Open the demo</a>
+          <a href="#contact" class="btn btn-secondary">Talk to us</a>
         </div>
       </div>
-      <figure class="hero-shot">
-        <img src="dashboard.jpg" alt="Demo School dashboard on 13 December 2026" width="1440" height="900" loading="lazy">
-        <figcaption>Demo School · sample data, current term</figcaption>
-      </figure>
-    </header>
-
-    <section class="band" aria-label="What the demonstration includes">
-      <p>USD and ZiG</p>
-      <p>Parent portal</p>
-      <p>Many schools, separate data</p>
-      <p>Sample data only</p>
-    </section>
-
-    <section class="section shots">
-      <div class="section-intro">
-        <h2>See it in action</h2>
-        <p class="section-sub">Sample screenshots. The live demo is labelled Demo School.</p>
-      </div>
-      <div class="shot-grid">
-        <figure class="shot">
-          <img src="portal.jpg" alt="Sample parent portal" width="756" height="1212" loading="lazy">
-          <figcaption>Parent portal</figcaption>
+      <div class="hero-stage">
+        <figure class="frame-browser">
+          <div class="frame-bar" aria-hidden="true"><span>school.hakili.online</span></div>
+          <img src="/img/head.webp" alt="Aetheris dashboard for Demo School: fees collected, outstanding fees, expenses, and attendance charts" width="2400" height="1500" fetchpriority="high">
         </figure>
-        <div class="shot-note">
-          <p>The dashboard above is Demo School on the live demo, with the current date in the header. The report card is the parent view for the same school.</p>
-          <p>Neither image is a live fee receipt. Hakili Tech (Pvt) Ltd publishes them so a school can see the demonstration before signing in.</p>
+        <figure class="frame-phone">
+          <img src="/img/parent.webp" alt="Parent portal on a phone, showing a fifty dollar balance for the term" width="780" height="1688" loading="lazy">
+        </figure>
+        <p class="stage-note">Demo School · sample data</p>
+      </div>
+    </section>
+
+    <section id="product" class="section roles" aria-labelledby="roles-title">
+      <div class="section-intro reveal">
+        <h2 id="roles-title">One term, seen from three desks.</h2>
+        <p class="section-sub">The head, the bursar and the parent each open the same register and see what they need.</p>
+      </div>
+      <div class="role-tabs reveal" role="tablist" aria-label="Choose a view">
+        <span class="role-indicator" aria-hidden="true"></span>
+        <button type="button" role="tab" id="tab-head" aria-selected="true" aria-controls="panel-head">Head</button>
+        <button type="button" role="tab" id="tab-bursar" aria-selected="false" aria-controls="panel-bursar" tabindex="-1">Bursar</button>
+        <button type="button" role="tab" id="tab-parent" aria-selected="false" aria-controls="panel-parent" tabindex="-1">Parent</button>
+      </div>
+      <div class="role-panels reveal">
+        <div class="role-panel" role="tabpanel" id="panel-head" aria-labelledby="tab-head">
+          <ul class="role-points">
+            <li>Fees collected, fees outstanding and expenses for the term, on one screen.</li>
+            <li>The week’s attendance and ZIMSEC pass rates by year, beside the money.</li>
+            <li>Totals in US dollars, with the ZiG amount shown next to them.</li>
+          </ul>
+          <figure class="frame-browser">
+            <img src="/img/head.webp" alt="Head’s dashboard with fee, expense, attendance and ZIMSEC charts" width="2400" height="1500" loading="lazy">
+          </figure>
+        </div>
+        <div class="role-panel" role="tabpanel" id="panel-bursar" aria-labelledby="tab-bursar" hidden>
+          <ul class="role-points">
+            <li>Every learner’s term fee, what was paid in USD and in ZiG, and the balance.</li>
+            <li>Filter by grade, or by who has paid in full, in part, or not at all.</li>
+            <li>Record a payment, raise an invoice or set up instalments from the learner’s row.</li>
+          </ul>
+          <figure class="frame-browser">
+            <img src="/img/bursar.webp" alt="Bursar’s student fee register with term fee, USD and ZiG payments, balance and status per learner" width="2400" height="1500" loading="lazy">
+          </figure>
+        </div>
+        <div class="role-panel role-panel-phone" role="tabpanel" id="panel-parent" aria-labelledby="tab-parent" hidden>
+          <ul class="role-points">
+            <li>The child’s balance for the term, on the parent’s own phone.</li>
+            <li>What was paid in USD and in ZiG, line by line.</li>
+            <li>School notices and circulars in the same place as the fees.</li>
+          </ul>
+          <figure class="frame-phone">
+            <img src="/img/parent.webp" alt="Parent portal statement: term fees six hundred dollars, four hundred and fifty paid, fifty dollars outstanding" width="780" height="1688" loading="lazy">
+          </figure>
         </div>
       </div>
+      <p class="stage-note">Screens from the live demo. Demo School, sample data.</p>
     </section>
 
-    <section id="features" class="section">
-      <div class="section-intro">
-        <h2>Everything a school needs</h2>
-        <p class="section-sub">One platform for the bursar, the admin and the parent.</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <h3>Fees &amp; Payments</h3>
-          <p>USD and ZiG. Track outstanding and see who has paid. Demo payment flow only.</p>
-        </article>
-        <article class="card">
-          <h3>Parent Portal</h3>
-          <p>Parents check balances from their phone and use the payment reference on the statement.</p>
-        </article>
-        <article class="card">
-          <h3>Multi-tenant</h3>
-          <p>One system, many schools. Each school has its own learners, fees, and staff.</p>
-        </article>
-        <article class="card">
-          <h3>Dashboard</h3>
-          <p>Student count, collected fees, and outstanding, on one desk.</p>
-        </article>
-        <article class="card">
-          <h3>Admissions</h3>
-          <p>Enrol students, set the fee for the term, and keep the register.</p>
-        </article>
-        <article class="card">
-          <h3>Secure</h3>
-          <p>Each person signs in to their own school. One school cannot read another’s register.</p>
-        </article>
-      </div>
+    <section class="section local" aria-labelledby="local-title">
+      <h2 id="local-title" class="reveal">Built for how Zimbabwean schools run.</h2>
+      <ol class="local-list reveal">
+        <li>
+          <h3>USD and ZiG, side by side</h3>
+          <p>The bursar sets the exchange rate. Payments in either currency land on the same balance, and both amounts stay visible.</p>
+        </li>
+        <li>
+          <h3>Terms, not months</h3>
+          <p>Fees, attendance and report cards follow the school term, so the numbers match how the school already plans its year.</p>
+        </li>
+        <li>
+          <h3>ZIMSEC in view</h3>
+          <p>Pass rates by year sit on the head’s dashboard next to the fees, so results and money are read together.</p>
+        </li>
+        <li>
+          <h3>Many schools, separate records</h3>
+          <p>A group of schools runs on one system. Each school signs in to its own register and cannot see another’s.</p>
+        </li>
+      </ol>
     </section>
 
-    <section id="pricing" class="section pricing">
-      <div class="section-intro">
-        <h2>Simple pricing</h2>
-        <p class="section-sub">Flat per term. No per-student surprises.</p>
+    <section id="roadmap" class="section roadmap" aria-labelledby="roadmap-title">
+      <div class="section-intro reveal">
+        <h2 id="roadmap-title">What’s ready, and what’s next.</h2>
+        <p class="section-sub">The demo shows where Aetheris is today. This is what the first release is planned to include, and what comes after it.</p>
       </div>
-      <div class="pricing-grid">
-        <article class="price-card">
-          <h3>Small</h3>
-          <p class="price"><span class="currency">$</span>100</p>
-          <p class="period">per term</p>
-          <ul>
-            <li>Up to 300 students</li>
-            <li>Fees and parent portal</li>
-            <li>Demo payment flow</li>
-            <li>Email support</li>
-          </ul>
-          <a href="#contact" class="btn btn-secondary">Talk to us</a>
-        </article>
-        <article class="price-card featured">
-          <p class="popular">Most popular</p>
-          <h3>Standard</h3>
-          <p class="price"><span class="currency">$</span>200</p>
-          <p class="period">per term</p>
-          <ul>
-            <li>Up to 600 students</li>
-            <li>Everything in Small</li>
-            <li>Reports and dashboard</li>
-            <li>Email support</li>
-          </ul>
-          <a href="#contact" class="btn btn-primary">Talk to us</a>
-        </article>
-        <article class="price-card">
-          <h3>Plus</h3>
-          <p class="price"><span class="currency">$</span>300</p>
-          <p class="period">per term</p>
-          <ul>
-            <li>Unlimited students</li>
-            <li>Everything in Standard</li>
-            <li>Multi-school groups</li>
-            <li>Priority support</li>
-          </ul>
-          <a href="#contact" class="btn btn-secondary">Talk to us</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact" class="section contact">
-      <div class="contact-layout">
+      <div class="roadmap-grid reveal">
         <div>
-          <h2>Get started</h2>
-          <p class="section-sub">Tell us about your school. Hakili Tech (Pvt) Ltd will reply by email.</p>
-          <p class="contact-direct">Copy this address if you have no mail app: <a href="mailto:marketing@hakili.co.zw">marketing@hakili.co.zw</a></p>
-          <p class="demo-link">Already curious? <a href="https://school.hakili.online" target="_blank" rel="noopener">Try the live demo</a></p>
+          <h3>Planned for Release 1.0</h3>
+          <ul>
+            <li>Staff sign-in with roles per school</li>
+            <li>Classes, grades and terms</li>
+            <li>Admissions and learner records</li>
+            <li>Fee structures, invoices and a ledger in USD and ZiG</li>
+            <li>Recording payments and matching them by reference</li>
+            <li>Daily attendance</li>
+            <li>Marks and report cards</li>
+            <li>Notices and fee reminders to parents</li>
+            <li>The head’s dashboard</li>
+          </ul>
         </div>
-        <form id="contact-form" class="contact-form">
+        <div>
+          <h3>After Release 1.0</h3>
+          <ul>
+            <li>Single sign-on</li>
+            <li>Timetables</li>
+            <li>Student ID cards</li>
+            <li>Fiscal receipts and an accounting export</li>
+            <li>ZIMSEC export and transcripts</li>
+            <li>Two-way messaging with parents</li>
+            <li>Governance and ministry reports</li>
+            <li>Shona, Ndebele and USSD</li>
+          </ul>
+        </div>
+      </div>
+      <p class="roadmap-note reveal">Aetheris does not hold or move money.</p>
+    </section>
+
+    <section id="pricing" class="section pricing" aria-labelledby="pricing-title">
+      <div class="pricing-band reveal">
+        <h2 id="pricing-title">Pilot pricing, on request.</h2>
+        <p>Aetheris is preparing for its first pilot schools. Pricing is agreed with each school before a pilot term starts.</p>
+        <a href="#contact" class="btn btn-primary">Ask about a pilot</a>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="contact-layout">
+        <div class="reveal">
+          <h2 id="contact-title">Talk to us about your school.</h2>
+          <p class="section-sub">Hakili Tech (Pvt) Ltd will reply by email.</p>
+          <p class="contact-direct">Or write to <a href="mailto:marketing@hakili.co.zw">marketing@hakili.co.zw</a></p>
+          <p class="demo-link">Want to look first? <a href="https://school.hakili.online" target="_blank" rel="noopener">Open the demo</a></p>
+        </div>
+        <form id="contact-form" class="contact-form reveal">
           <label for="school-name">School name</label>
           <input id="school-name" name="school" required autocomplete="organization">
           <label for="school-email">Your email</label>
@@ -176,53 +202,5 @@
     <div>© 2026 Hakili Tech (Pvt) Ltd</div>
     <div><a href="https://school.hakili.online" target="_blank" rel="noopener">Demo</a> · <a href="https://hakili.co.zw">Hakili Tech (Pvt) Ltd</a></div>
   </footer>
-  <script>
-    const toggle = document.querySelector('.nav-toggle');
-    const links = document.getElementById('nav-links');
-    function setMenu(open) {
-      links.classList.toggle('open', open);
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    }
-    toggle.addEventListener('click', function (event) {
-      event.stopPropagation();
-      setMenu(!links.classList.contains('open'));
-    });
-    links.addEventListener('click', function (event) {
-      if (event.target.closest('a')) setMenu(false);
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key !== 'Escape' || !links.classList.contains('open')) return;
-      setMenu(false);
-      toggle.focus();
-    });
-    document.addEventListener('pointerdown', function (event) {
-      if (!links.classList.contains('open')) return;
-      if (links.contains(event.target) || toggle.contains(event.target)) return;
-      setMenu(false);
-    });
-    const form = document.getElementById('contact-form');
-    const status = document.getElementById('contact-status');
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-      const school = document.getElementById('school-name').value.trim();
-      const email = document.getElementById('school-email').value.trim();
-      const note = document.getElementById('school-note').value.trim();
-      const subject = 'Aetheris enquiry from ' + school;
-      const body = 'School: ' + school + '\nEmail: ' + email + '\n\n' + note;
-      const href = 'mailto:marketing@hakili.co.zw?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      const popup = window.open(href);
-      status.hidden = false;
-      if (popup) {
-        status.textContent = 'A draft is open in your mail app. It has not been sent until you send that message.';
-      } else {
-        status.textContent = 'The draft did not open. Nothing has been sent. Email marketing@hakili.co.zw using the address above.';
-      }
-    });
-  </script>
 </body>
 </html>

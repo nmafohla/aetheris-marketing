@@ -2,6 +2,7 @@ const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
 async function expectClean(page) {
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
   const results = await new AxeBuilder({ page }).analyze();
   const summary = results.violations.map((item) => `${item.id}: ${item.help}`).join('\n');
   expect(summary, summary).toBe('');
