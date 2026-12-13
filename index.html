@@ -10,7 +10,9 @@
   <meta property="og:description" content="School management demonstration by Hakili Tech (Pvt) Ltd. Not for live fee collection yet.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://schools.hakili.online/">
-  <meta property="og:image" content="https://schools.hakili.online/favicon.svg">
+  <meta property="og:image" content="https://schools.hakili.online/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -18,7 +20,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <nav>
     <div class="logo">Aetheris</div>
-    <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false">Menu</button>
+    <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <div class="nav-links" id="nav-links">
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
@@ -45,11 +47,11 @@
       <p class="section-sub">Sample screenshots. The live demo is labelled Demo School.</p>
       <div class="shot-grid">
         <div class="shot">
-          <img src="dashboard.jpg" alt="Sample school dashboard" width="1792" height="1008" loading="lazy">
+          <img src="dashboard.jpg" alt="Sample school dashboard" width="1440" height="900" loading="lazy">
           <p>School dashboard</p>
         </div>
         <div class="shot">
-          <img src="portal.jpg" alt="Sample parent portal" width="1008" height="1792" loading="lazy">
+          <img src="portal.jpg" alt="Sample parent portal" width="756" height="1212" loading="lazy">
           <p>Parent portal</p>
         </div>
       </div>
@@ -139,7 +141,8 @@
     <section id="contact" class="section contact">
       <h2>Get started</h2>
       <p class="section-sub">Tell us about your school. Hakili Tech (Pvt) Ltd will reply by email.</p>
-      <form class="contact-form" action="mailto:marketing@hakili.co.zw" method="post" enctype="text/plain">
+      <p class="contact-direct">Copy this address if you have no mail app: <a href="mailto:marketing@hakili.co.zw">marketing@hakili.co.zw</a></p>
+      <form id="contact-form" class="contact-form">
         <label for="school-name">School name</label>
         <input id="school-name" name="school" required autocomplete="organization">
         <label for="school-email">Your email</label>
@@ -147,6 +150,7 @@
         <label for="school-note">What do you need?</label>
         <textarea id="school-note" name="note" required rows="4"></textarea>
         <button class="btn btn-primary" type="submit">Email Hakili Tech (Pvt) Ltd</button>
+        <p id="contact-status" class="contact-status" role="status" hidden></p>
       </form>
       <p class="demo-link">Already curious? <a href="https://school.hakili.online" target="_blank" rel="noopener">Try the live demo</a></p>
     </section>
@@ -160,17 +164,38 @@
   <script>
     const toggle = document.querySelector('.nav-toggle');
     const links = document.getElementById('nav-links');
-    toggle.addEventListener('click', function () {
-      const open = links.classList.toggle('open');
+    function setMenu(open) {
+      links.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    toggle.addEventListener('click', function (event) {
+      event.stopPropagation();
+      setMenu(!links.classList.contains('open'));
     });
     links.addEventListener('click', function (event) {
-      if (event.target.closest('a')) {
-        links.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Open menu');
+      if (event.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !links.classList.contains('open')) return;
+      setMenu(false);
+      toggle.focus();
+    });
+    document.addEventListener('pointerdown', function (event) {
+      if (!links.classList.contains('open')) return;
+      if (links.contains(event.target) || toggle.contains(event.target)) return;
+      setMenu(false);
+    });
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('contact-status');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
       }
+      status.hidden = false;
+      status.textContent = 'Thanks. Email marketing@hakili.co.zw and Hakili Tech (Pvt) Ltd will reply.';
     });
   </script>
 </body>

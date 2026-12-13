@@ -1,0 +1,11 @@
+{
+  "name": "aetheris-marketing",
+  "private": true,
+  "description": "Aetheris School OS marketing page. Browser tests live in e2e/.",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0"
+  }
+}

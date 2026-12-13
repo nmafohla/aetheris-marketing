@@ -1,4 +1,6 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-padding-top: 96px; }
+section[id], #main { scroll-margin-top: 96px; }
 body { font-family: system-ui, -apple-system, sans-serif; background: #0f0f14; color: #fff; line-height: 1.6; }
 a { color: #c7d2fe; text-decoration: none; }
 .skip-link { position: absolute; left: 12px; top: -48px; background: #4338ca; color: #fff; padding: 8px 12px; z-index: 20; }
@@ -34,7 +36,10 @@ nav { display: flex; justify-content: space-between; align-items: center; paddin
 .price-card { background: #1a1a24; padding: 32px; border-radius: 16px; text-align: center; position: relative; }
 .price-card.featured { border: 2px solid #4338ca; }
 .popular { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #4338ca; color: #fff; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; }
+.contact-direct { text-align: center; margin: -24px auto 20px; }
+.contact-direct a { font-weight: 700; }
 .contact-form { max-width: 480px; margin: 0 auto; display: grid; gap: 8px; text-align: left; }
+.contact-status { color: #c7d2fe; }
 .contact-form input, .contact-form textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #111; color: #fff; font: inherit; }
 .price { font-size: 2.5rem; font-weight: 700; }
 .period { color: #888; margin-bottom: 20px; }
