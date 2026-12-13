@@ -49,7 +49,7 @@
     <section class="band" aria-label="What the demonstration includes">
       <p>USD and ZiG</p>
       <p>Parent portal</p>
-      <p>One school at a time</p>
+      <p>Many schools, separate data</p>
       <p>Sample data only</p>
     </section>
 
@@ -209,8 +209,15 @@
         form.reportValidity();
         return;
       }
+      const school = document.getElementById('school-name').value.trim();
+      const email = document.getElementById('school-email').value.trim();
+      const note = document.getElementById('school-note').value.trim();
+      const subject = 'Aetheris enquiry from ' + school;
+      const body = 'School: ' + school + '\nEmail: ' + email + '\n\n' + note;
+      const href = 'mailto:marketing@hakili.co.zw?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      window.open(href);
       status.hidden = false;
-      status.textContent = 'Thanks. Email marketing@hakili.co.zw and Hakili Tech (Pvt) Ltd will reply.';
+      status.textContent = 'A draft is open in your mail app. It has not been sent until you send that message.';
     });
   </script>
 </body>

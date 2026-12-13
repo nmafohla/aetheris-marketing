@@ -68,6 +68,30 @@ test('the contact form stays invalid until the required fields are filled', asyn
   await expect(page.locator('a[href="mailto:marketing@hakili.co.zw"]')).toBeVisible();
 });
 
+test('submitting the contact form opens a mail draft and does not send it', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => {
+    window.open = (url) => {
+      document.documentElement.dataset.draft = String(url);
+      return { closed: false };
+    };
+  });
+  await page.locator('#school-name').fill('TEST School');
+  await page.locator('#school-email').fill('test@example.com');
+  await page.locator('#school-note').fill('TEST enquiry about term fees');
+  await page.locator('#contact-form button[type="submit"]').click();
+  const draft = decodeURIComponent(await page.locator('html').getAttribute('data-draft'));
+  expect(draft.startsWith('mailto:marketing@hakili.co.zw?')).toBe(true);
+  expect(draft).toContain('TEST School');
+  expect(draft).toContain('test@example.com');
+  expect(draft).toContain('TEST enquiry about term fees');
+  const status = page.locator('#contact-status');
+  await expect(status).toBeVisible();
+  await expect(status).toContainText('has not been sent');
+  await expect(status).not.toContainText('Thanks');
+  expect(page.url()).not.toContain('mailto:');
+});
+
 test('the 404 page, favicon, robots, and sitemap are present', async ({ page }) => {
   await page.goto('/404.html');
   await expect(page.locator('h1')).toHaveText('Page not found');

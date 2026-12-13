@@ -81,6 +81,7 @@ nav {
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-shot, .shot { margin: 0; min-width: 0; }
 .hero-shot img, .shot img { width: 100%; border-radius: 16px; border: 1px solid #d9d0c3; background: #fff; }
+.shot img { max-height: 520px; object-fit: cover; object-position: top; }
 .hero-shot figcaption, .shot figcaption, .shot-note { margin-top: 8px; color: #3d3832; font-size: 0.92rem; }
 .shot-note p + p { margin-top: 12px; }
 .band {
