@@ -80,8 +80,7 @@ nav {
 .hero-copy p { max-width: 38rem; color: #3d3832; margin-bottom: 24px; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-shot, .shot { margin: 0; min-width: 0; }
-.hero-shot img, .shot img { width: 100%; border-radius: 16px; border: 1px solid #d9d0c3; background: #fff; }
-.shot img { max-height: 520px; object-fit: cover; object-position: top; }
+.hero-shot img, .shot img { width: 100%; height: auto; border-radius: 16px; border: 1px solid #d9d0c3; background: #fff; }
 .hero-shot figcaption, .shot figcaption, .shot-note { margin-top: 8px; color: #3d3832; font-size: 0.92rem; }
 .shot-note p + p { margin-top: 12px; }
 .band {
@@ -102,11 +101,13 @@ nav {
   font-weight: 700;
   color: #0c3d39;
 }
-.section { max-width: 1120px; margin: 0 auto; padding: 56px 24px; }
+.section { max-width: 1120px; margin: 0 auto; padding: 40px 24px; }
 .section-intro { max-width: 40rem; margin-bottom: 28px; }
 .section h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.2; margin-bottom: 8px; }
 .section-sub { color: #3d3832; }
-.shot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr); gap: 20px; align-items: start; }
+.shots { padding-bottom: 8px; }
+.shot-grid { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 24px; align-items: start; }
+#features { padding-top: 24px; }
 .grid, .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
 .card, .price-card {
   background: #fffdf8;

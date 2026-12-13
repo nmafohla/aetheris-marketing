@@ -215,9 +215,13 @@
       const subject = 'Aetheris enquiry from ' + school;
       const body = 'School: ' + school + '\nEmail: ' + email + '\n\n' + note;
       const href = 'mailto:marketing@hakili.co.zw?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      window.open(href);
+      const popup = window.open(href);
       status.hidden = false;
-      status.textContent = 'A draft is open in your mail app. It has not been sent until you send that message.';
+      if (popup) {
+        status.textContent = 'A draft is open in your mail app. It has not been sent until you send that message.';
+      } else {
+        status.textContent = 'The draft did not open. Nothing has been sent. Email marketing@hakili.co.zw using the address above.';
+      }
     });
   </script>
 </body>

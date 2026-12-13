@@ -92,6 +92,25 @@ test('submitting the contact form opens a mail draft and does not send it', asyn
   expect(page.url()).not.toContain('mailto:');
 });
 
+test('a blocked mail popup does not claim the draft opened', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => {
+    window.open = () => null;
+  });
+  await page.locator('#school-name').fill('TEST School');
+  await page.locator('#school-email').fill('test@example.com');
+  await page.locator('#school-note').fill('TEST enquiry about term fees');
+  await page.locator('#contact-form button[type="submit"]').click();
+  const status = page.locator('#contact-status');
+  await expect(status).toBeVisible();
+  await expect(status).toContainText('did not open');
+  await expect(status).toContainText('marketing@hakili.co.zw');
+  await expect(status).not.toContainText('A draft is open');
+  await expect(status).not.toContainText('Thanks');
+  await expect(page.locator('a[href="mailto:marketing@hakili.co.zw"]')).toBeVisible();
+  expect(page.url()).not.toContain('mailto:');
+});
+
 test('the 404 page, favicon, robots, and sitemap are present', async ({ page }) => {
   await page.goto('/404.html');
   await expect(page.locator('h1')).toHaveText('Page not found');
