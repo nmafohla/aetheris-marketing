@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aetheris — School Management for Zimbabwe</title>
+  <title>Aetheris School OS — Hakili Tech (Pvt) Ltd</title>
   <meta name="description" content="Aetheris School OS is a demonstration by Hakili Tech (Pvt) Ltd. Fees, parent portal, USD and ZiG. Not for live fee collection yet.">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="Aetheris School OS">
@@ -18,141 +18,156 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <nav>
-    <div class="logo">Aetheris</div>
+  <nav aria-label="Primary">
+    <a class="logo" href="#main">Aetheris <span>School OS</span></a>
     <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <div class="nav-links" id="nav-links">
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
       <a href="https://school.hakili.online" target="_blank" rel="noopener">Demo</a>
-      <a href="#contact" class="btn">Get Started</a>
+      <a href="#contact" class="btn btn-primary">Get Started</a>
     </div>
   </nav>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <header class="hero">
-      <div class="hero-content">
-        <span class="badge">Built for Zimbabwe</span>
-        <h1>School management, finally connected.</h1>
-        <p>Fees, students, parent portal and payments in one system. USD and ZiG. Multi-tenant so you can run many schools. Demo only — not for live fee collection yet. Hakili Tech (Pvt) Ltd.</p>
+      <div class="hero-copy">
+        <p class="eyebrow">Demonstration · Zimbabwe</p>
+        <h1>The register, the fees, and the parent’s phone.</h1>
+        <p>Aetheris School OS keeps admissions, USD and ZiG balances, and the parent portal in one place. It is a demonstration by Hakili Tech (Pvt) Ltd. Not for live fee collection yet.</p>
         <div class="hero-cta">
-          <a href="https://school.hakili.online" class="btn btn-primary" target="_blank" rel="noopener">Try the Demo</a>
-          <a href="#pricing" class="btn btn-secondary">See Pricing</a>
+          <a href="https://school.hakili.online" class="btn btn-primary" target="_blank" rel="noopener">Open the live demo</a>
+          <a href="#pricing" class="btn btn-secondary">See term pricing</a>
         </div>
       </div>
+      <figure class="hero-shot">
+        <img src="dashboard.jpg" alt="Demo School dashboard on 13 December 2026" width="1440" height="900" loading="lazy">
+        <figcaption>Demo School · sample data, current term</figcaption>
+      </figure>
     </header>
 
-    <section class="section screenshots">
-      <h2>See it in action</h2>
-      <p class="section-sub">Sample screenshots. The live demo is labelled Demo School.</p>
+    <section class="band" aria-label="What the demonstration includes">
+      <p>USD and ZiG</p>
+      <p>Parent portal</p>
+      <p>One school at a time</p>
+      <p>Sample data only</p>
+    </section>
+
+    <section class="section shots">
+      <div class="section-intro">
+        <h2>See it in action</h2>
+        <p class="section-sub">Sample screenshots. The live demo is labelled Demo School.</p>
+      </div>
       <div class="shot-grid">
-        <div class="shot">
-          <img src="dashboard.jpg" alt="Sample school dashboard" width="1440" height="900" loading="lazy">
-          <p>School dashboard</p>
-        </div>
-        <div class="shot">
+        <figure class="shot">
           <img src="portal.jpg" alt="Sample parent portal" width="756" height="1212" loading="lazy">
-          <p>Parent portal</p>
+          <figcaption>Parent portal</figcaption>
+        </figure>
+        <div class="shot-note">
+          <p>The dashboard above is Demo School on the live demo, with the current date in the header. The report card is the parent view for the same school.</p>
+          <p>Neither image is a live fee receipt. Hakili Tech (Pvt) Ltd publishes them so a school can see the demonstration before signing in.</p>
         </div>
       </div>
     </section>
 
     <section id="features" class="section">
-      <h2>Everything a school needs</h2>
-      <p class="section-sub">One platform for the bursar, the admin and the parent.</p>
+      <div class="section-intro">
+        <h2>Everything a school needs</h2>
+        <p class="section-sub">One platform for the bursar, the admin and the parent.</p>
+      </div>
       <div class="grid">
-        <div class="card">
-          <div class="icon">💰</div>
+        <article class="card">
           <h3>Fees &amp; Payments</h3>
           <p>USD and ZiG. Track outstanding and see who has paid. Demo payment flow only.</p>
-        </div>
-        <div class="card">
-          <div class="icon">👨‍👩‍👧</div>
+        </article>
+        <article class="card">
           <h3>Parent Portal</h3>
-          <p>Parents check balances and pay from their phone. No more WhatsApp chaos.</p>
-        </div>
-        <div class="card">
-          <div class="icon">🏫</div>
+          <p>Parents check balances from their phone and use the payment reference on the statement.</p>
+        </article>
+        <article class="card">
           <h3>Multi-tenant</h3>
-          <p>One system, many schools. Each school has its own data and branding.</p>
-        </div>
-        <div class="card">
-          <div class="icon">📊</div>
+          <p>One system, many schools. Each school has its own learners, fees, and staff.</p>
+        </article>
+        <article class="card">
           <h3>Dashboard</h3>
-          <p>Student count, collected fees, outstanding — all in one view.</p>
-        </div>
-        <div class="card">
-          <div class="icon">📝</div>
+          <p>Student count, collected fees, and outstanding, on one desk.</p>
+        </article>
+        <article class="card">
           <h3>Admissions</h3>
-          <p>Enrol students, set fee structures, and manage the register.</p>
-        </div>
-        <div class="card">
-          <div class="icon">🔒</div>
+          <p>Enrol students, set the fee for the term, and keep the register.</p>
+        </article>
+        <article class="card">
           <h3>Secure</h3>
-          <p>Login per school. Tenant isolation so data stays separate.</p>
-        </div>
+          <p>Each person signs in to their own school. One school cannot read another’s register.</p>
+        </article>
       </div>
     </section>
 
     <section id="pricing" class="section pricing">
-      <h2>Simple pricing</h2>
-      <p class="section-sub">Flat per term. No per-student surprises.</p>
+      <div class="section-intro">
+        <h2>Simple pricing</h2>
+        <p class="section-sub">Flat per term. No per-student surprises.</p>
+      </div>
       <div class="pricing-grid">
-        <div class="price-card">
+        <article class="price-card">
           <h3>Small</h3>
-          <div class="price">$100</div>
-          <div class="period">/ term</div>
+          <p class="price"><span class="currency">$</span>100</p>
+          <p class="period">per term</p>
           <ul>
             <li>Up to 300 students</li>
-            <li>Fees &amp; parent portal</li>
+            <li>Fees and parent portal</li>
             <li>Demo payment flow</li>
             <li>Email support</li>
           </ul>
-          <a href="#contact" class="btn">Talk to us</a>
-        </div>
-        <div class="price-card featured">
-          <div class="popular">Most popular</div>
+          <a href="#contact" class="btn btn-secondary">Talk to us</a>
+        </article>
+        <article class="price-card featured">
+          <p class="popular">Most popular</p>
           <h3>Standard</h3>
-          <div class="price">$200</div>
-          <div class="period">/ term</div>
+          <p class="price"><span class="currency">$</span>200</p>
+          <p class="period">per term</p>
           <ul>
             <li>Up to 600 students</li>
             <li>Everything in Small</li>
-            <li>Reports &amp; dashboard</li>
+            <li>Reports and dashboard</li>
             <li>Email support</li>
           </ul>
           <a href="#contact" class="btn btn-primary">Talk to us</a>
-        </div>
-        <div class="price-card">
+        </article>
+        <article class="price-card">
           <h3>Plus</h3>
-          <div class="price">$300</div>
-          <div class="period">/ term</div>
+          <p class="price"><span class="currency">$</span>300</p>
+          <p class="period">per term</p>
           <ul>
             <li>Unlimited students</li>
             <li>Everything in Standard</li>
             <li>Multi-school groups</li>
             <li>Priority support</li>
           </ul>
-          <a href="#contact" class="btn">Talk to us</a>
-        </div>
+          <a href="#contact" class="btn btn-secondary">Talk to us</a>
+        </article>
       </div>
     </section>
 
     <section id="contact" class="section contact">
-      <h2>Get started</h2>
-      <p class="section-sub">Tell us about your school. Hakili Tech (Pvt) Ltd will reply by email.</p>
-      <p class="contact-direct">Copy this address if you have no mail app: <a href="mailto:marketing@hakili.co.zw">marketing@hakili.co.zw</a></p>
-      <form id="contact-form" class="contact-form">
-        <label for="school-name">School name</label>
-        <input id="school-name" name="school" required autocomplete="organization">
-        <label for="school-email">Your email</label>
-        <input id="school-email" name="email" type="email" required autocomplete="email">
-        <label for="school-note">What do you need?</label>
-        <textarea id="school-note" name="note" required rows="4"></textarea>
-        <button class="btn btn-primary" type="submit">Email Hakili Tech (Pvt) Ltd</button>
-        <p id="contact-status" class="contact-status" role="status" hidden></p>
-      </form>
-      <p class="demo-link">Already curious? <a href="https://school.hakili.online" target="_blank" rel="noopener">Try the live demo</a></p>
+      <div class="contact-layout">
+        <div>
+          <h2>Get started</h2>
+          <p class="section-sub">Tell us about your school. Hakili Tech (Pvt) Ltd will reply by email.</p>
+          <p class="contact-direct">Copy this address if you have no mail app: <a href="mailto:marketing@hakili.co.zw">marketing@hakili.co.zw</a></p>
+          <p class="demo-link">Already curious? <a href="https://school.hakili.online" target="_blank" rel="noopener">Try the live demo</a></p>
+        </div>
+        <form id="contact-form" class="contact-form">
+          <label for="school-name">School name</label>
+          <input id="school-name" name="school" required autocomplete="organization">
+          <label for="school-email">Your email</label>
+          <input id="school-email" name="email" type="email" required autocomplete="email">
+          <label for="school-note">What do you need?</label>
+          <textarea id="school-note" name="note" required rows="4"></textarea>
+          <button class="btn btn-primary" type="submit">Email Hakili Tech (Pvt) Ltd</button>
+          <p id="contact-status" class="contact-status" role="status" hidden></p>
+        </form>
+      </div>
     </section>
   </main>
 
