@@ -8,7 +8,9 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
+import { useState } from 'react';
 import { SITE_CONFIG } from '../config/site';
+import { SCREENSHOT_DATA } from '../data/screenshots';
 import { computeTermTotals, formatUsd, formatZig } from '../ledger/math';
 import type { SampleLearner } from '../ledger/types';
 
@@ -17,8 +19,50 @@ interface HeroSectionProps {
   readonly zigRate: number;
 }
 
+const SHOWCASE_TABS = [
+  {
+    id: 'dashboard',
+    label: 'Dashboard',
+    src: SCREENSHOT_DATA.dashboard,
+    alt: 'Aetheris School OS dashboard showing enrolled learners, attendance today and fees collected for Demo School',
+    caption: 'Live school overview — enrolment, attendance and fee collection at a glance.',
+  },
+  {
+    id: 'students',
+    label: 'Students',
+    src: SCREENSHOT_DATA.students,
+    alt: 'Aetheris School OS students register with learner attendance, guardians and fee balances',
+    caption: 'Every learner on one register — attendance, guardians, transport and fee balance.',
+  },
+  {
+    id: 'classes',
+    label: 'Classes & Timetable',
+    src: SCREENSHOT_DATA.classes,
+    alt: 'Aetheris School OS weekly timetable grid with colour-coded classes and class capacity',
+    caption: 'Colour-coded weekly timetable with live class capacity for every grade.',
+  },
+  {
+    id: 'fees',
+    label: 'Fees & Payments',
+    src: SCREENSHOT_DATA.fees,
+    alt: 'Aetheris School OS fees and payments screen with USD and ZiG collections and outstanding fees',
+    caption: 'Dual-currency bursar ledger — USD and ZiG collections, outstanding fees and reminders.',
+  },
+  {
+    id: 'reports',
+    label: 'Reports',
+    src: SCREENSHOT_DATA.reports,
+    alt: 'Aetheris School OS reports and analytics with pass rates, subject performance and grade distribution',
+    caption: 'Reports & analytics — pass rates, subject performance and bursar insights.',
+  },
+] as const;
+
+type ShowcaseTabId = (typeof SHOWCASE_TABS)[number]['id'];
+
 export function HeroSection({ learners, zigRate }: HeroSectionProps): React.JSX.Element {
   const totals = computeTermTotals(learners, zigRate);
+  const [activeTab, setActiveTab] = useState<ShowcaseTabId>('dashboard');
+  const activeShowcase = SHOWCASE_TABS.find((tab) => tab.id === activeTab) ?? SHOWCASE_TABS[0];
 
   return (
     <section className="hero-soft-wash border-b border-hairline">
@@ -166,6 +210,57 @@ export function HeroSection({ learners, zigRate }: HeroSectionProps): React.JSX.
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Real product screenshots from the live Demo School */}
+      <div className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 md:pb-20 lg:px-8">
+        <div className="text-center">
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+            See the real thing
+          </h2>
+          <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
+            Actual screenshots from the live Demo School on school.hakili.online — no mock-ups.
+          </p>
+        </div>
+
+        <div className="mt-6 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Product screenshots">
+          {SHOWCASE_TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={
+                activeTab === tab.id
+                  ? 'btn-press rounded-full bg-brand px-4 py-2 text-xs font-semibold text-white shadow-xs'
+                  : 'btn-press rounded-full border border-hairline bg-surface px-4 py-2 text-xs font-semibold text-ink hover:border-brand/40'
+              }
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <figure className="mt-6 overflow-hidden rounded-2xl border border-hairline bg-surface shadow-md">
+          <div className="flex items-center gap-1.5 border-b border-hairline px-4 py-2.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-hairline" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-hairline" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-hairline" aria-hidden="true" />
+            <span className="ml-3 font-mono-tabular text-[11px] text-ink-muted">
+              school.hakili.online — {activeShowcase.label}
+            </span>
+          </div>
+          <img
+            src={activeShowcase.src}
+            alt={activeShowcase.alt}
+            className="block h-auto w-full"
+            loading="lazy"
+          />
+          <figcaption className="border-t border-hairline px-4 py-3 text-center text-xs text-ink-muted sm:text-sm">
+            {activeShowcase.caption}
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
