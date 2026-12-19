@@ -1,15 +1,39 @@
 {
-  "name": "aetheris-marketing",
+  "name": "aetheris-school-os-web",
   "private": true,
-  "description": "Aetheris School OS marketing page. Browser tests live in e2e/.",
+  "version": "2.1.0",
+  "type": "module",
   "scripts": {
-    "test:e2e": "playwright test",
-    "format:check": "prettier --check main.js css e2e playwright.config.js",
-    "format": "prettier --write main.js css e2e playwright.config.js"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "motion": "^12.4.7",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.10.2",
-    "@playwright/test": "1.57.0",
-    "prettier": "3.10.2"
+    "@eslint/js": "^9.20.0",
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.20.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^15.15.0",
+    "prettier": "^3.5.2",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.1",
+    "vite": "^6.1.1",
+    "vitest": "^3.0.7"
   }
 }

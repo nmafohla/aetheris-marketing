@@ -8,16 +8,16 @@ Aetheris is a demonstration by Hakili Tech (Pvt) Ltd. The page must not claim li
 
 A static site with no build step and no framework.
 
-| Path | What it is |
-| --- | --- |
-| `index.html` | The page |
-| `404.html` | Not-found page |
-| `css/base.css` | Fonts, colour tokens, type, buttons, header, footer |
-| `css/page.css` | Section layouts and motion |
-| `main.js` | Mobile menu, header shadow on scroll, Head/Bursar/Parent tabs, reveal on scroll, contact form |
-| `img/` | Screenshots captured from the live demo (Demo School, sample data) |
-| `fonts/` | Self-hosted Newsreader and Instrument Sans, SIL Open Font License |
-| `e2e/` | Playwright and axe browser tests |
+| Path           | What it is                                                                                    |
+| -------------- | --------------------------------------------------------------------------------------------- |
+| `index.html`   | The page                                                                                      |
+| `404.html`     | Not-found page                                                                                |
+| `css/base.css` | Fonts, colour tokens, type, buttons, header, footer                                           |
+| `css/page.css` | Section layouts and motion                                                                    |
+| `main.js`      | Mobile menu, header shadow on scroll, Head/Bursar/Parent tabs, reveal on scroll, contact form |
+| `img/`         | Screenshots captured from the live demo (Demo School, sample data)                            |
+| `fonts/`       | Self-hosted Newsreader and Instrument Sans, SIL Open Font License                             |
+| `e2e/`         | Playwright and axe browser tests                                                              |
 
 The contact form does not send anything. It opens a pre-filled email draft to `marketing@hakili.co.zw` in the visitor's mail app.
 
@@ -30,8 +30,8 @@ The contact form does not send anything. It opens a pre-filled email draft to `m
 
 The site reads none. The tests read one:
 
-| Variable | Used by | Value |
-| --- | --- | --- |
+| Variable   | Used by    | Value                                                                            |
+| ---------- | ---------- | -------------------------------------------------------------------------------- |
 | `BASE_URL` | Playwright | The address of a served copy of this folder, for example `http://127.0.0.1:8133` |
 
 ## Local setup

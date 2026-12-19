@@ -1,8 +1,9 @@
 node_modules
-test-results/
-playwright-report/
-blob-report/
+dist
+build
 .env*
 !.env.example
+*.log
 .DS_Store
-.impeccable/
+coverage
+.vercel
